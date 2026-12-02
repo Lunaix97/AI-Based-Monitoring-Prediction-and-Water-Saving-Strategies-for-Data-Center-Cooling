@@ -1,13 +1,17 @@
 # AI-Based Monitoring, Prediction and Water-Saving Strategies for Data Center Cooling
 
-A prototype that analyses data center water use, predicts hourly water consumption with machine learning, and shows how recycled water reduces freshwater demand.
+AI Careers for Women (AICW) Fellowship, Phase 1 project.
+
+A prototype that analyses data center water use, predicts hourly water consumption with machine learning, and tests water-saving strategies such as more recycling and more efficient cooling.
 
 ## Data (please read)
 
 | Dataset | Type | File |
 |---|---|---|
-| India WUE, FY21 to FY25 (yearly) | **Real reported data**, STT GDC India ESG report | `INDIA WUE DATA (1).xlsx` |
+| India WUE, FY21 to FY25 (yearly) | **Real reported data**, STT GDC India | `INDIA WUE DATA (1).xlsx` |
 | Operational data, 30 days of hourly rows (720 rows) | **Simulated data**, not real measurements | `Operational_Data_720_rows (2).xlsx` |
+
+Real yearly WUE fell from 1.34 L/kWh (FY21) to 0.58 L/kWh (FY25), a 56.7% reduction. This is a company-wide yearly figure, while the simulated data represents one facility.
 
 The simulated data was generated with assumed relationships:
 - Cooling load = 0.6 × IT energy + 30 × (temperature − 18)
@@ -17,18 +21,32 @@ The simulated data was generated with assumed relationships:
 
 Cooling load is an illustrative index, not a validated thermal measurement.
 
-## Files
+## Project files
 
-- `INDIA WUE DATA (1).xlsx`: real yearly WUE data and trend chart (1.34 in FY21 to 0.58 in FY25, about 56.7% lower).
-- `Operational_Data_720_rows (2).xlsx`: simulated hourly dataset.
-- `water prediction model (1).ipynb`: machine-learning notebook (Python, Google Colab).
-- `water_dashboard.html`: interactive dashboard (open in a browser; needs internet to load the chart library).
+| File | What it is |
+|---|---|
+| `INDIA WUE DATA (1).xlsx` | Real yearly WUE data, calculations and trend chart |
+| `Operational_Data_720_rows (2).xlsx` | Simulated hourly dataset (720 rows) |
+| `water prediction model (1).ipynb` | Python notebook (Google Colab): models and scenarios |
+| `water_dashboard.html` | Interactive dashboard (open in a browser; needs internet for the chart library) |
+
+## Project documents
+
+| Document | File |
+|---|---|
+| Project Synopsis | `AICW_Project_Synopsis.pdf` |
+| Project Report | `AICW_Project_Report.pdf` |
+| Project Presentation | `AICW_Project_PPT.pptx` |
+| Screenshots | `screenshots/` folder |
+
+**Demo video:** https://drive.google.com/file/d/1Gihh-6RXpZHkZGpLwk7bLRTnTsqq68H6/view?usp=drive_link
 
 ## Method
 
 1. Inputs: outside temperature, humidity, IT energy, hour of day. Target: water consumption.
-2. Chronological split: days 1 to 24 for training, days 25 to 30 for testing (avoids leakage from random splitting of hourly data).
+2. Date-based split: days 1 to 24 for training, days 25 to 30 for testing (avoids leakage from random splitting of hourly data).
 3. Models compared: Linear Regression, Decision Tree, Random Forest.
+4. What-if scenarios for water-saving strategies, shown in the notebook and the dashboard.
 
 ## Results (test set, days 25 to 30)
 
@@ -50,13 +68,18 @@ Cooling load is an illustrative index, not a validated thermal measurement.
 
 The percentages are assumptions, not measured results. Recycling cuts fresh water but not total water, so total WUE does not change.
 
+## AI tools used
+
+ChatGPT (early research and planning) and Claude (data checks, code, dashboard and drafts). All outputs were checked against the data. The full list of prompts is in Appendix C of the report.
+
 ## Limitations
 
 - The operational data is simulated using linear formulas, so Linear Regression recovers the formula exactly. These scores demonstrate the method and do not prove accuracy on real data centers.
 - Outside temperature being the strongest predictor (importance 0.956) is a result of the simulation assumptions, not a real-world finding.
 - Recommendations (cooling adjustments, more water recycling, leakage detection) are supported by the prototype only in simulation and need real-world testing.
-- The 0.73 and 25% values are assumptions, not STT GDC data.
+- The 0.73, 25% and scenario percentages are assumptions, not STT GDC data.
 
 ## How to run
 
 Open the notebook in Google Colab, upload `Operational_Data_720_rows (2).xlsx`, and run the cells in order.
+
